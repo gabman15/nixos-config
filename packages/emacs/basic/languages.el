@@ -15,3 +15,5 @@
   :ensure t)
 (use-package processing-mode
   :ensure t)
+(use-package graphql-mode
+  :ensure t)
