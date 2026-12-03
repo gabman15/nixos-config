@@ -86,6 +86,12 @@
       stable = inputs.nixpkgs;
       unstable = inputs.nixpkgs-unstable;
     };
+    custom-overlay = import ./common/overlays/custom.nix lib;
+    unstable-overlay = final: _prev: {
+      unstable = import inputs.nixpkgs-unstable {
+        system = "x86_64-linux";
+      };  
+    };
     my-system = "x86_64-linux";
   in rec {
     nixosConfigurations = forAllNixOsHosts (host: nixpkgs.lib.nixosSystem {
@@ -101,7 +107,7 @@
         inputs.agenix.nixosModules.default
         inputs.nixos-wsl.nixosModules.default
         {
-          nixpkgs.overlays = import ./common/overlays inputs lib;
+          nixpkgs.overlays = [custom-overlay unstable-overlay];
           stylix.homeManagerIntegration.autoImport = false;
           networking.hostName = host;
           custom.opts.hostname = host;
