@@ -4,7 +4,7 @@
   home.packages = with pkgs; [
     pulsemixer
     cifs-utils
-    jetbrains.idea
+    intellij-idea
     librewolf
     librecad
     libreoffice
@@ -28,7 +28,6 @@
     waybar.enable = true;
     kitty.enable = true;
     winclip.enable = true;
-    vesktop.enable = true;
   };
   custom.home.opts.screens = {};
   home.stateVersion = "24.11";

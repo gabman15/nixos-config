@@ -41,7 +41,10 @@
       url = "github:jbwar22/mavica-scripts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     stylix = {
       url = "github:danth/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -80,7 +83,7 @@
       "steam-unwrapped"
       "corefonts"
       "vista-fonts"
-      "idea"
+      "intellij-idea"
       "makemkv"
     ];
     channels = {
