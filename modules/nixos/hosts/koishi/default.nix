@@ -15,7 +15,7 @@
     hardware.gigabyte-b650.enable = true;
     suites = {
       graphical.enable = true;
-      noise-suppression.enable = true;
+      # noise-suppression.enable = true;
       drawing-tablet.enable = true;
       scanner.enable = true;
       printer.enable = true;
@@ -41,7 +41,6 @@
       };
     };
     behavior.kernel-latest.enable = true;
-    behavior.graphical-bootup.autostart-sway = true;
   };
   system.stateVersion = "25.05";
 }
