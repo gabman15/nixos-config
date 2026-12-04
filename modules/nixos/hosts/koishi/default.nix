@@ -15,7 +15,7 @@
     hardware.gigabyte-b650.enable = true;
     suites = {
       graphical.enable = true;
-      # noise-suppression.enable = true;
+      noise-suppression.enable = true;
       drawing-tablet.enable = true;
       scanner.enable = true;
       printer.enable = true;

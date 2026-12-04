@@ -103,7 +103,7 @@ in
                 "${modifier}+Shift+x" = swaylock;
                 "${modifier}+y" = mkIf config.custom.home.programs.winclip.enable "exec ${scripts.winclip-get}";
                 "${modifier}+u" = mkIf config.custom.home.programs.winclip.enable "exec ${scripts.winclip-send}";
-                "${modifier}+p" = "exec ${pkgs.rofi-pass-wayland}/bin/rofi-pass";
+                "${modifier}+p" = "exec ${pkgs.tessen}/bin/tessen -d rofi";
                 "${modifier}+Shift+s" = "exec ${scripts.screenshot}";
                 "${modifier}+Shift+t" = mkIf cfg.translation "exec ${scripts.translate-screenshot}";
                 "${modifier}+g" = "exec ${pkgs.rofi}/bin/rofi run -show drun -drun-categories Game -show-icons -display-drun 'games: '";

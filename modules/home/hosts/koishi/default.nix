@@ -7,7 +7,6 @@
     vesktop
     librewolf
     signal-desktop
-    pass
     gamemode
     gamescope
     r2modman
@@ -18,7 +17,7 @@
     picard
     imv
     waypipe
-    np2kai
+    # np2kai
     libreoffice
     fusee-nano
     (inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable.override {
@@ -44,6 +43,7 @@
           enable = true;
           translation = true;
         };
+        pass.enable = true;
         waybar.enable = true;
         mpv.enable = true;
         gnupg.enable = true;
