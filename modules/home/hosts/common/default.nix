@@ -15,7 +15,7 @@
     behavior.xdg.enable = true;
     programs = {
       bash.enable = true;
-      bash.sprite = config.age.secrets.${config.custom.opts.hostname}.path;
+      bash.sprite = "/secrets/${config.custom.opts.hostname}";
       emacs.enable = true;
       ranger.enable = true;
       utils.enable = true;
