@@ -6,7 +6,7 @@
     nixos = {
       suites = {
         wsl.enable = true;
-        work-mounts.enable = true;
+#        work-mounts.enable = true;
       };
       programs = {
         tailscale.enable = true;
@@ -30,9 +30,9 @@
     ];
   };
 
-  age.secrets.squid-work-conf.file = ../../../../secrets/squid-work-conf.age;
-
-  # services.squid.extraConfig = "include ${config.age.secrets.squid-work-conf.path}";
+  networking = import ../../../../secrets/git-crypt/work-dns.nix;
+  services.squid.extraConfig = "include /secrets/squid-work-conf";
+  services.squid.validateConfig = false;
 
   system.stateVersion = "24.11";
 }
