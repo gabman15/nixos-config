@@ -13,7 +13,7 @@ in
       programs.gpg.enable = true;
       services.gpg-agent = {
         enable = true;
-        pinentry.package = with pkgs; pinentry-gnome3;
+        pinentry.package = with pkgs; pinentry-egui;
         enableSshSupport = true;
         defaultCacheTtl = 86400;
         maxCacheTtl = 86400;
