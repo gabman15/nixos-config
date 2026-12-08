@@ -21,8 +21,4 @@
       utils.enable = true;
     };
   };
-  age.secrets.${config.custom.opts.hostname} = {
-    file = ../../../../secrets/${config.custom.opts.hostname}.age;
-  };
-
 }

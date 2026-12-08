@@ -2,6 +2,7 @@
 
 with lib; let
   cfg = config.custom.home.programs.backgrounder;
+  backgrounder-config = "/secrets/backgrounder-config";
 in
   {
     options.custom.home.programs.backgrounder = {
@@ -9,10 +10,9 @@ in
     };
 
     config = mkIf cfg.enable {
-      age.secrets.backgrounder-config.file = ../../../../secrets/backgrounder-config.age;
       home.packages = [
         (pkgs.writeShellScriptBin "backgrounder" ''
-        ${inputs.gabe-backgrounder.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/gabe-backgrounder -c ${config.age.secrets.backgrounder-config.path}
+        ${inputs.gabe-backgrounder.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/gabe-backgrounder -c ${backgrounder-config}
         '')
       ];
       systemd.user.timers.backgrounder = {
@@ -27,7 +27,7 @@ in
       systemd.user.services.backgrounder = {
         Service = {
           ExecStart = ''
-            ${inputs.gabe-backgrounder.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/gabe-backgrounder -c ${config.age.secrets.backgrounder-config.path}
+            ${inputs.gabe-backgrounder.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/gabe-backgrounder -c ${backgrounder-config}
           '';
         };
       };

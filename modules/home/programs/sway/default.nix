@@ -86,7 +86,7 @@ in
               bars = [];
               startup = (lib.optionals config.custom.home.programs.backgrounder.enable [
                 {
-                  command = "${inputs.gabe-backgrounder.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/gabe-backgrounder -c ${config.age.secrets.backgrounder-config.path}";
+                  command = "backgrounder";
                   always = true;
                 }
               ]) ++
